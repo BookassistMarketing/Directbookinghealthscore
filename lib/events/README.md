@@ -7,7 +7,7 @@ event's workflow emails it to them.
 
 - Page: `app/event/[slug]/page.tsx` + `event.css`, component `components/EventStandAudit.tsx`
 - Skins: `lib/events/<slug>.ts` (all copy, images, colours, form, person, dates), registered in `lib/events/index.ts`
-- Shared "About Bookassist" panel per language: `lib/events/about.ts` (only `ABOUT_IT` so far)
+- Shared "About Bookassist" panel per language: `lib/events/about.ts` (`ABOUT_EN`, `ABOUT_IT`)
 - Report save: `POST /api/event-report` → `app/api/event-report/handler.ts`
 - Kiosk: `AppShell` hides header/footer/cookie banner under `/event/`; `middleware.ts` skips the locale redirect there
 - Not linked, not in the sitemap, noindex
@@ -25,7 +25,7 @@ event's workflow emails it to them.
 | Event audit score | `ttg_audit_score` | number /100 |
 | Event audit website | `ttg_audit_url` | |
 | Event audit date | `ttg_audit_date` | workflow trigger |
-| Event audit event | `event_audit_event` | the skin slug, e.g. `ttg-2026` |
+| Event audit event | `event_audit_event` | the skin slug, e.g. `itb-2027` |
 
 The `ttg_` internal names come from the first event (TTG 2026) and can't be renamed in HubSpot.
 Only the labels are neutral, so use the labels in the UI and the internal names in tokens.
@@ -37,11 +37,11 @@ Each audit overwrites these on the contact (latest audit wins).
 
 1. **Form.** Create (or reuse) a HubSpot form with at least `email` and `website` (+ `company`),
    contacts set as marketing contacts. Copy its GUID.
-2. **Skin.** Copy `lib/events/ttg-2026.ts` to `lib/events/<slug>.ts`. The slug is the URL and the
+2. **Skin.** Copy `lib/events/base-en.ts` to `lib/events/<slug>.ts`. The slug is the URL and the
    value of `event_audit_event`, so pick it once (e.g. `itb-2027`). Set the copy, `language`,
    `timeZone`, `hubspotFormId`, urgency dates, person, optional `theme` colours. Omit what the
    event doesn't need (`partnerLogo`, `background`, `person`, `urgency`, `countdown`, `qr`, `about`, `hero.photo`).
-   For a language other than Italian, add `ABOUT_<LANG>` in `about.ts` first (or omit `about`).
+   For a language other than English or Italian, add `ABOUT_<LANG>` in `about.ts` first (or omit `about`).
    No hyphens or dashes in copy; "Booking Engine", "Guest Journey", "Rate Recommender" (never translated).
 3. **Images** in `public/events/<slug>/` (partner logo, hero photo, optional background tile).
    Bookassist assets and people photos are in `public/events/shared/`.

@@ -57,8 +57,7 @@ async function findContact(email: string, token: string): Promise<Contact | null
   return data.results?.[0] ?? null;
 }
 
-// `fallbackEvent` serves the old /api/ttg-report URL, whose callers send no event.
-export async function handleEventReport(req: NextRequest, fallbackEvent?: string) {
+export async function handleEventReport(req: NextRequest) {
   const requestId = crypto.randomUUID();
 
   if (!isOriginAllowed(req)) {
@@ -78,7 +77,7 @@ export async function handleEventReport(req: NextRequest, fallbackEvent?: string
     return NextResponse.json({ error: 'INVALID_JSON', requestId }, { status: 400 });
   }
 
-  const event = getEvent(typeof body.event === 'string' ? body.event : fallbackEvent ?? '');
+  const event = getEvent(typeof body.event === 'string' ? body.event : '');
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
   const report = typeof body.report === 'string' ? body.report : '';
   const urlCheck = validatePublicUrl(body.reportUrl);
