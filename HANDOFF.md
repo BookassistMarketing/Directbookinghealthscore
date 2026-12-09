@@ -4,6 +4,22 @@ Single rolling handoff for the project. Newest session at the top. Older session
 
 ---
 
+# 9 December 2026: TTG page removed + 4 new EN posts (14 Dec to 4 Jan), all 7 languages, pushed
+
+- TTG 2026 stand page, `/ttg-2026` redirect and `/api/ttg-report` removed, commit `9ea32af` (live, `/event/ttg-2026` = 404).
+- 4 posts x 7 languages (28 files). EN approved by Fabien 9 Dec; translations by 6 agents (one per language), Claude-written, not native-reviewed. Validated: same headings, table rows, URLs, date/image/slug as EN, meta <= 160 chars, no dashes. Date-gated: each appears with the Monday weekly rebuild on/after its date. Queue runs dry after 4 Jan.
+
+| Date | Slug | Product / internal link |
+|---|---|---|
+| 14 Dec | `keep-direct-bookings-flowing-over-the-holidays` | Booking Engine / check-your-hotel-booking-engine-before-peak-season |
+| 21 Dec | `review-your-hotel-direct-booking-year` | Intelligence / first-party-data-is-the-new-loyalty |
+| 28 Dec | `plan-your-2027-hotel-paid-search-calendar` | Digital Media / why-hotel-metasearch-campaigns-lose-money |
+| 4 Jan | `refresh-your-hotel-website-for-2027` | Web Design / make-your-hotel-visible-in-ai-search |
+
+- No statistics; only calendar facts (Christmas and New Year's Day 2026/27 on Fridays, Easter Sunday 28 Mar 2027).
+
+---
+
 - **2026-10-29 blog SEO fix:** post `<title>` no longer repeats the site name (`app/blog/[slug]/page.tsx` and `app/[lang]/blog/[slug]/page.tsx` now pass the bare title; the root layout template adds " | Direct Booking Health Score"), and the header logo in `components/AppShell.tsx` is a `div` instead of an `h1`, so each page has one H1 (post title / blog heading). Done the same day for the rest of the site: EN hotel-audit, revenue-simulator, ai-visibility-audit, security titles dropped the suffix; localized versions of those pages and the localized home (`app/[lang]/...`) use `title: { absolute: meta.title }`. Built check: all 194 pages have the site name once in `<title>` and one `<h1>`, except `/staff` (noindex, no H1) and Next's default 404 page.
 
 ---
